@@ -1,35 +1,39 @@
-// Last updated: 8/12/2026, 2:38:42 AM
+// Last updated: 12/7/2026, 5:56:01 PM
 1class Solution {
 2    public String longestPalindrome(String s) {
-3        int n = s.length();
-4        if(n==1) return s;
-5        int i=0;
-6
-7        int max=1;
-8        int start=0;
+3        int start = 0;
+4        int end = 0;
+5        
+6        for(int i=0;i<2*s.length()-1;i++){
+7            int left=0;
+8            int right=0;
 9
-10        while(i<2*n-1){
-11            int L=0,R=0;
-12            if(i%2==1){
-13                L = i/2;
-14                R = L+1;
-15            }else{
-16                L=i/2-1;
-17                R=i/2+1;
-18            }
-19
-20            while(L>=0 && R<=n-1 && s.charAt(L) == s.charAt(R)){
-21                if(R - L + 1 > max){
-22                    max = R-L+1;
-23                    start=L;
-24                }
-25                L--;
-26                R++;
-27
-28            }
-29            i++;
-30        }
-31
-32        return s.substring(start,start+max);
-33    }
-34}
+10            if(i%2==0){
+11
+12                int idx = i/2;
+13                left = idx-1;
+14                right = idx+1;
+15                
+16            }else{
+17                left = i/2;
+18                right = left+1;
+19            }
+20
+21            while(left>=0 && right<=s.length()-1){
+22                if(s.charAt(left)==s.charAt(right)){
+23                    if(right-left > end-start) {
+24                        start = left;
+25                        end = right;
+26                    }
+27                }else{
+28                    break;
+29                }
+30
+31                left--;
+32                right++;
+33            }
+34        }
+35
+36        return s.substring(start,end+1);
+37    }
+38}
